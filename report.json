@@ -1,0 +1,92 @@
+{
+  "scan_summary": {
+    "repository": "https://github.com/PrathamNaveen/Student_Management",
+    "commits_scanned": 10,
+    "total_findings": 8,
+    "high_confidence": 2,
+    "medium_confidence": 6,
+    "low_confidence": 0
+  },
+  "findings": [
+    {
+      "commit_hash": "9631687be65e8b45d20b9aa05965fbfe3a7c549d",
+      "file_path": "Student_Management.Server/obj/project.nuget.cache",
+      "line_number": 1,
+      "snippet": "Ma0rG1IXbjvoohitKIYblXQYS0V37Gebv280xnjr0Ea",
+      "finding_type": "password_or_secret",
+      "rationale": "The string appears to be a hashed or encoded secret",
+      "confidence": "medium",
+      "heuristic_match": true
+    },
+    {
+      "commit_hash": "326b864f40a40fa26b2bb627d77520ede2fdf548",
+      "file_path": "Student_Management.Server/obj/project.nuget.cache",
+      "line_number": 55,
+      "snippet": "jDh0+E4PXUAAJPcvd69WK5hPNuTd5RmU/",
+      "finding_type": "hash_or_token",
+      "rationale": "The string appears to be a hash or token due to its format and the presence of '=' for Base64 encoding.",
+      "confidence": "medium",
+      "heuristic_match": true
+    },
+    {
+      "commit_hash": "326b864f40a40fa26b2bb627d77520ede2fdf548",
+      "file_path": "student_management.client/src/app/services/student.service.ts",
+      "line_number": 33,
+      "snippet": "https://localhost:7067",
+      "finding_type": "hardcoded_sensitive_configuration",
+      "rationale": "Hardcoded URL with localhost and port, potentially revealing internal infrastructure",
+      "confidence": "medium",
+      "heuristic_match": false
+    },
+    {
+      "commit_hash": "f4951eabdb65cbbb2cbb5d91090b26c5411da483",
+      "file_path": "Student_Management.Server/Program.cs",
+      "line_number": 1,
+      "snippet": "DefaultConnection",
+      "finding_type": "database_connection_string",
+      "rationale": "Reference to a potentially sensitive database connection string",
+      "confidence": "medium",
+      "heuristic_match": false
+    },
+    {
+      "commit_hash": "f4951eabdb65cbbb2cbb5d91090b26c5411da483",
+      "file_path": "Student_Management.Server/appsettings.json",
+      "line_number": 1,
+      "snippet": "Server=BATTYPRA\\SQLEXPRESS;",
+      "finding_type": "database_connection_string",
+      "rationale": "Contains server and database information",
+      "confidence": "high",
+      "heuristic_match": false
+    },
+    {
+      "commit_hash": "f4951eabdb65cbbb2cbb5d91090b26c5411da483",
+      "file_path": "Student_Management.Server/appsettings.json",
+      "line_number": 1,
+      "snippet": "Integrated Security=True;",
+      "finding_type": "hardcoded_sensitive_configuration",
+      "rationale": "Security settings are hardcoded",
+      "confidence": "medium",
+      "heuristic_match": false
+    },
+    {
+      "commit_hash": "f4951eabdb65cbbb2cbb5d91090b26c5411da483",
+      "file_path": "Student_Management.Server/bin/Debug/net7.0/appsettings.json",
+      "line_number": 1,
+      "snippet": "Server=BATTYPRA\\SQLEXPRESS;",
+      "finding_type": "database_connection_string",
+      "rationale": "Contains server and database information",
+      "confidence": "high",
+      "heuristic_match": false
+    },
+    {
+      "commit_hash": "f4951eabdb65cbbb2cbb5d91090b26c5411da483",
+      "file_path": "Student_Management.Server/bin/Debug/net7.0/appsettings.json",
+      "line_number": 1,
+      "snippet": "Integrated Security=True;",
+      "finding_type": "hardcoded_sensitive_configuration",
+      "rationale": "Security settings are hardcoded",
+      "confidence": "medium",
+      "heuristic_match": false
+    }
+  ]
+}
